@@ -27,3 +27,7 @@ def galerie(request):
 
 def chatbot(request):
     return render(request, "./html/chatbot.html")
+
+
+def books(request):
+    return render(request, "./html/books.html")

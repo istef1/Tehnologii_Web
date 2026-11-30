@@ -1,0 +1,148 @@
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--navy);
+  color: var(--text-light);
+  display: flex;
+  flex-direction: column;
+}
+
+.books-header {
+  max-width: 1000px;
+  width: calc(100% - 32px);
+  margin: 20px auto 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--teal);
+}
+
+.books-header .title {
+  margin: 0 auto 0 0;
+  font-size: 54px;
+}
+
+.books-header .title .outline {
+  -webkit-text-stroke: 2px var(--teal);
+}
+
+.books-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 8px;
+}
+
+.books-header nav a {
+  color: var(--text-light);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.books-header nav a:hover {
+  color: var(--teal);
+}
+
+.books-main {
+  width: calc(100% - 32px);
+  max-width: 1000px;
+  margin: 24px auto;
+  flex: 1;
+}
+
+#searchForm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+#queryInput {
+  flex: 1;
+  min-width: 180px;
+  padding: 12px;
+  border: 1px solid var(--teal-dark);
+  border-radius: 4px;
+  background: var(--navy-2);
+  color: var(--text-light);
+}
+
+#searchForm button {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 4px;
+  background: var(--teal);
+  color: var(--navy);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#searchForm button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+#status {
+  min-height: 24px;
+  margin: 8px 0;
+  color: var(--ice);
+}
+
+#results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.book-card {
+  padding: 12px;
+  border: 1px solid var(--teal-dark);
+  border-radius: 6px;
+  background: var(--navy-2);
+  box-shadow: 5px 5px 0 var(--teal-dark);
+}
+
+.book-card img {
+  width: 100%;
+  height: 240px;
+  object-fit: contain;
+  display: block;
+  margin-bottom: 10px;
+  border-radius: 3px;
+  background: var(--navy);
+}
+
+.book-card h3 {
+  margin: 0 0 8px;
+  color: var(--text-light);
+}
+
+.book-card p {
+  margin: 4px 0;
+  color: var(--ice);
+}
+
+footer {
+  width: calc(100% - 32px);
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 16px 0;
+  border-top: 1px solid var(--teal-dark);
+  color: var(--muted-light);
+}
+
+@media (max-width: 700px) {
+  .books-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .books-header .title {
+    font-size: 42px;
+  }
+}
