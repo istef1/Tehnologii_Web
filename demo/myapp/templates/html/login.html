@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% load static %}
+  <title>Login</title>
+  <link rel="icon" href="{% static 'media/tw.png' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/login_style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/cursor.css' %}">
+</head>
+
+<body>
+
+  {% block content %}
+  <div class="login-container">
+    <div class="login-image">
+      <div class="seal-photo brackets">
+        <span class="duo">
+          <img src="{% static 'media/tw.png' %}" alt="Imagine login cu foci">
+        </span>
+      </div>
+      <span class="cross"></span>
+      <div class="barcode"></div>
+    </div>
+
+    <div class="separator"></div>
+
+    <form class="login-form" id="loginForm" novalidate>
+      <h1 class="title">Log<span class="outline">in</span></h1>
+      <input type="email" id="email" placeholder="Email">
+      <input type="password" id="password" placeholder="Parola">
+      <button type="submit">Login</button>
+      <p class="register-text">
+        Nu ai cont? <a href="{% url 'register' %}">Înregistrează-te</a>
+      </p>
+    </form>
+  </div>
+
+  {% endblock %}
+  <script src="{% static 'js/login_js.js' %}"></script>
+  <script src="{% static 'ts/cursor.js' %}"></script>
+</body>
+
+</html>

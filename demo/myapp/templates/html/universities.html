@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% load static %}
+  <title>Universități</title>
+  <link rel="icon" href="{% static 'media/tw.png' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/universities_style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/cursor.css' %}">
+</head>
+
+<body>
+  <header class="uni-header">
+    <div class="barcode"></div>
+    <nav>
+      <a href="{% url 'home' %}">Acasă</a>
+      <a href="{% url 'chatbot' %}">ChatBot</a>
+      <a href="{% url 'login' %}">Logout</a>
+      <a href="{% url 'galerie' %}">Galerie</a>
+    </nav>
+  </header>
+
+  {% block content %}
+
+  <div class="uni-container">
+    <h1 class="title">Universități din <span class="outline">România</span></h1>
+
+    <div class="toolbar">
+      <div class="filter">
+        <label for="q">Filtru:</label>
+        <input id="q" placeholder="caută după nume…" />
+      </div>
+      <button id="exportBtn">Export CSV</button>
+    </div>
+
+    <div id="status" class="status"></div>
+
+    <div class="table-wrap brackets">
+      <table>
+        <thead>
+          <tr>
+            <th>Nume</th>
+            <th>Țara</th>
+            <th>Site</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  {% endblock %}
+  <script src="{% static 'js/universities_js.js' %}"></script>
+  <script src="{% static 'ts/cursor.js' %}"></script>
+</body>
+
+</html>

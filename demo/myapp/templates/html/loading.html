@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% load static %}
+  <title>Loading...</title>
+  <meta http-equiv="refresh" content="2; url={% url 'login' %}">
+  <link rel="icon" href="{% static 'media/tw.png' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/loading_style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/cursor.css' %}">
+</head>
+
+<body>
+
+  {% block content %}
+  <div class="loading-container">
+    <div class="seal-photo brackets">
+      <span class="duo">
+        <img src="{% static 'media/tw.png' %}" alt="Foci">
+      </span>
+    </div>
+    <img src="{% static 'media/logo_fi.png' %}" alt="Logo FI" class="logo">
+    <div class="loader"></div>
+    <div class="barcode"></div>
+  </div>
+  {% endblock %}
+  <script src="{% static 'ts/cursor.js' %}"></script>
+</body>
+
+</html>

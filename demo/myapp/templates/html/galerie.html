@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% load static %}
+  <title>Galerie</title>
+  <link rel="icon" href="{% static 'media/tw.png' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/galerie.css' %}">
+  <link rel="stylesheet" href="{% static 'css/cursor.css' %}">
+</head>
+
+<body>
+  <header class="gal-header">
+    <div class="barcode"></div>
+    <nav>
+      <a href="{% url 'home' %}">Acasă</a>
+      <a href="{% url 'universities' %}">Facultăți</a>
+      <a href="{% url 'chatbot' %}">ChatBot</a>
+      <a href="{% url 'login' %}">Logout</a>
+    </nav>
+  </header>
+
+  {% block content %}
+
+  <h1 class="title gal-title">Gale<span class="outline">rie</span></h1>
+  <div class="carousel-container brackets">
+    <div class="carousel-view">
+      <img id="carousel-image" src="{% static 'media/g1.jpeg' %}" alt="Carusel">
+    </div>
+  </div>
+
+  {% endblock %}
+  <script src="{% static 'ts/cursor.js' %}"></script>
+  <script src="{% static 'ts/galerie.js' %}"></script>
+</body>
+
+</html>
